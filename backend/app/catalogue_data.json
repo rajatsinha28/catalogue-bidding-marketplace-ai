@@ -1,0 +1,667 @@
+[
+  {
+    "id": 11,
+    "title": "Annibale Colombo Bed",
+    "description": "The Annibale Colombo Bed is a luxurious and elegant bed frame, crafted with high-quality materials for a comfortable and stylish bedroom.",
+    "category": "furniture",
+    "price": 140600,
+    "tags": [
+      "furniture",
+      "beds"
+    ],
+    "images": [
+      "/products/11-0.webp",
+      "/products/11-1.webp",
+      "/products/11-2.webp"
+    ],
+    "specs": {
+      "Brand": "Annibale Colombo",
+      "Dimensions": "28.16 × 25.36 × 17.28 cm"
+    }
+  },
+  {
+    "id": 12,
+    "title": "Annibale Colombo Sofa",
+    "description": "The Annibale Colombo Sofa is a sophisticated and comfortable seating option, featuring exquisite design and premium upholstery for your living room.",
+    "category": "furniture",
+    "price": 185000,
+    "tags": [
+      "furniture",
+      "sofas"
+    ],
+    "images": [
+      "/products/12-0.webp",
+      "/products/12-1.webp",
+      "/products/12-2.webp"
+    ],
+    "specs": {
+      "Brand": "Annibale Colombo",
+      "Dimensions": "12.75 × 20.55 × 19.06 cm"
+    }
+  },
+  {
+    "id": 13,
+    "title": "Bedside Table African Cherry",
+    "description": "The Bedside Table in African Cherry is a stylish and functional addition to your bedroom, providing convenient storage space and a touch of elegance.",
+    "category": "furniture",
+    "price": 22200,
+    "tags": [
+      "furniture",
+      "bedside tables"
+    ],
+    "images": [
+      "/products/13-0.webp",
+      "/products/13-1.webp",
+      "/products/13-2.webp"
+    ],
+    "specs": {
+      "Brand": "Furniture Co.",
+      "Dimensions": "13.47 × 24.99 × 27.35 cm"
+    }
+  },
+  {
+    "id": 14,
+    "title": "Knoll Saarinen Executive Conference Chair",
+    "description": "The Knoll Saarinen Executive Conference Chair is a modern and ergonomic chair, perfect for your office or conference room with its timeless design.",
+    "category": "furniture",
+    "price": 37000,
+    "tags": [
+      "furniture",
+      "office chairs"
+    ],
+    "images": [
+      "/products/14-0.webp",
+      "/products/14-1.webp",
+      "/products/14-2.webp"
+    ],
+    "specs": {
+      "Brand": "Knoll",
+      "Dimensions": "13.81 × 7.5 × 5.62 cm"
+    }
+  },
+  {
+    "id": 15,
+    "title": "Wooden Bathroom Sink With Mirror",
+    "description": "The Wooden Bathroom Sink with Mirror is a unique and stylish addition to your bathroom, featuring a wooden sink countertop and a matching mirror.",
+    "category": "furniture",
+    "price": 59200,
+    "tags": [
+      "furniture",
+      "bathroom"
+    ],
+    "images": [
+      "/products/15-0.webp",
+      "/products/15-1.webp",
+      "/products/15-2.webp"
+    ],
+    "specs": {
+      "Brand": "Bath Trends",
+      "Dimensions": "7.98 × 8.88 × 28.46 cm"
+    }
+  },
+  {
+    "id": 78,
+    "title": "Apple MacBook Pro 14 Inch Space Grey",
+    "description": "The MacBook Pro 14 Inch in Space Grey is a powerful and sleek laptop, featuring Apple's M1 Pro chip for exceptional performance and a stunning Retina display.",
+    "category": "laptops",
+    "price": 148000,
+    "tags": [
+      "laptops",
+      "apple"
+    ],
+    "images": [
+      "/products/78-0.webp",
+      "/products/78-1.webp",
+      "/products/78-2.webp"
+    ],
+    "specs": {
+      "Brand": "Apple",
+      "Dimensions": "20.03 × 9.54 × 14.82 cm"
+    }
+  },
+  {
+    "id": 79,
+    "title": "Asus Zenbook Pro Dual Screen Laptop",
+    "description": "The Asus Zenbook Pro Dual Screen Laptop is a high-performance device with dual screens, providing productivity and versatility for creative professionals.",
+    "category": "laptops",
+    "price": 133200,
+    "tags": [
+      "laptops"
+    ],
+    "images": [
+      "/products/79-0.webp",
+      "/products/79-1.webp",
+      "/products/79-2.webp"
+    ],
+    "specs": {
+      "Brand": "Asus",
+      "Dimensions": "16.6 × 11.49 × 10.89 cm"
+    }
+  },
+  {
+    "id": 80,
+    "title": "Huawei Matebook X Pro",
+    "description": "The Huawei Matebook X Pro is a slim and stylish laptop with a high-resolution touchscreen display, offering a premium experience for users on the go.",
+    "category": "laptops",
+    "price": 103600,
+    "tags": [
+      "laptops"
+    ],
+    "images": [
+      "/products/80-0.webp",
+      "/products/80-1.webp",
+      "/products/80-2.webp"
+    ],
+    "specs": {
+      "Brand": "Huawei",
+      "Dimensions": "18.21 × 22.83 × 17.26 cm"
+    }
+  },
+  {
+    "id": 81,
+    "title": "Lenovo Yoga 920",
+    "description": "The Lenovo Yoga 920 is a 2-in-1 convertible laptop with a flexible hinge, allowing you to use it as a laptop or tablet, offering versatility and portability.",
+    "category": "laptops",
+    "price": 81400,
+    "tags": [
+      "laptops"
+    ],
+    "images": [
+      "/products/81-0.webp",
+      "/products/81-1.webp",
+      "/products/81-2.webp"
+    ],
+    "specs": {
+      "Brand": "Lenovo",
+      "Dimensions": "20.84 × 22.68 × 17.39 cm"
+    }
+  },
+  {
+    "id": 82,
+    "title": "New DELL XPS 13 9300 Laptop",
+    "description": "The New DELL XPS 13 9300 Laptop is a compact and powerful device, featuring a virtually borderless InfinityEdge display and high-end performance for various tasks.",
+    "category": "laptops",
+    "price": 111000,
+    "tags": [
+      "laptops"
+    ],
+    "images": [
+      "/products/82-0.webp",
+      "/products/82-1.webp",
+      "/products/82-2.webp"
+    ],
+    "specs": {
+      "Brand": "Dell",
+      "Dimensions": "13.76 × 29 × 21.42 cm"
+    }
+  },
+  {
+    "id": 43,
+    "title": "Decoration Swing",
+    "description": "The Decoration Swing is a charming addition to your home decor. Crafted with intricate details, it adds a touch of elegance and whimsy to any room.",
+    "category": "home-decoration",
+    "price": 4450,
+    "tags": [
+      "home decor",
+      "swing"
+    ],
+    "images": [
+      "/products/43-0.webp",
+      "/products/43-1.webp",
+      "/products/43-2.webp"
+    ],
+    "specs": {
+      "Brand": "Unbranded",
+      "Dimensions": "23.84 × 15.19 × 26.05 cm"
+    }
+  },
+  {
+    "id": 44,
+    "title": "Family Tree Photo Frame",
+    "description": "The Family Tree Photo Frame is a sentimental and stylish way to display your cherished family memories. With multiple photo slots, it tells the story of your loved ones.",
+    "category": "home-decoration",
+    "price": 2200,
+    "tags": [
+      "home decor",
+      "photo frame"
+    ],
+    "images": [
+      "/products/44-0.webp",
+      "/products/44-1.webp"
+    ],
+    "specs": {
+      "Brand": "Unbranded",
+      "Dimensions": "17.27 × 14.81 × 29.11 cm"
+    }
+  },
+  {
+    "id": 45,
+    "title": "House Showpiece Plant",
+    "description": "The House Showpiece Plant is an artificial plant that brings a touch of nature to your home without the need for maintenance. It adds greenery and style to any space.",
+    "category": "home-decoration",
+    "price": 2950,
+    "tags": [
+      "home decor",
+      "artificial plants"
+    ],
+    "images": [
+      "/products/45-0.webp",
+      "/products/45-1.webp",
+      "/products/45-2.webp"
+    ],
+    "specs": {
+      "Brand": "Unbranded",
+      "Dimensions": "8.55 × 14.62 × 17.25 cm"
+    }
+  },
+  {
+    "id": 46,
+    "title": "Plant Pot",
+    "description": "The Plant Pot is a stylish container for your favorite plants. With a sleek design, it complements your indoor or outdoor garden, adding a modern touch to your plant display.",
+    "category": "home-decoration",
+    "price": 1100,
+    "tags": [
+      "home decor",
+      "plant accessories"
+    ],
+    "images": [
+      "/products/46-0.webp",
+      "/products/46-1.webp",
+      "/products/46-2.webp"
+    ],
+    "specs": {
+      "Brand": "Unbranded",
+      "Dimensions": "9.83 × 20.28 × 13.49 cm"
+    }
+  },
+  {
+    "id": 47,
+    "title": "Table Lamp",
+    "description": "The Table Lamp is a functional and decorative lighting solution for your living space. With a modern design, it provides both ambient and task lighting, enhancing the atmosphere.",
+    "category": "home-decoration",
+    "price": 3700,
+    "tags": [
+      "home decor",
+      "lighting"
+    ],
+    "images": [
+      "/products/47-0.webp",
+      "/products/47-1.webp"
+    ],
+    "specs": {
+      "Brand": "Unbranded",
+      "Dimensions": "8.98 × 13.41 × 5.65 cm"
+    }
+  },
+  {
+    "id": 137,
+    "title": "American Football",
+    "description": "The American Football is a classic ball used in American football games. It is designed for throwing and catching, making it an essential piece of equipment for the sport.",
+    "category": "sports-accessories",
+    "price": 1500,
+    "tags": [
+      "sports equipment",
+      "american football"
+    ],
+    "images": [
+      "/products/137-0.webp",
+      "/products/137-1.webp"
+    ],
+    "specs": {
+      "Brand": "Unbranded",
+      "Dimensions": "6.88 × 5.82 × 21.96 cm"
+    }
+  },
+  {
+    "id": 138,
+    "title": "Baseball Ball",
+    "description": "The Baseball Ball is a standard baseball used in baseball games. It features a durable leather cover and is designed for pitching, hitting, and fielding in the game of baseball.",
+    "category": "sports-accessories",
+    "price": 650,
+    "tags": [
+      "sports equipment",
+      "baseball"
+    ],
+    "images": [
+      "/products/138-0.webp",
+      "/products/138-1.webp"
+    ],
+    "specs": {
+      "Brand": "Unbranded",
+      "Dimensions": "14.42 × 22.65 × 15.89 cm"
+    }
+  },
+  {
+    "id": 139,
+    "title": "Baseball Glove",
+    "description": "The Baseball Glove is a protective glove worn by baseball players. It is designed to catch and field the baseball, providing players with comfort and control during the game.",
+    "category": "sports-accessories",
+    "price": 1850,
+    "tags": [
+      "sports equipment",
+      "baseball"
+    ],
+    "images": [
+      "/products/139-0.webp",
+      "/products/139-1.webp",
+      "/products/139-2.webp"
+    ],
+    "specs": {
+      "Brand": "Unbranded",
+      "Dimensions": "23.84 × 11.12 × 5.85 cm"
+    }
+  },
+  {
+    "id": 140,
+    "title": "Basketball",
+    "description": "The Basketball is a standard ball used in basketball games. It is designed for dribbling, shooting, and passing in the game of basketball, suitable for both indoor and outdoor play.",
+    "category": "sports-accessories",
+    "price": 1100,
+    "tags": [
+      "sports equipment",
+      "basketball"
+    ],
+    "images": [
+      "/products/140-0.webp",
+      "/products/140-1.webp"
+    ],
+    "specs": {
+      "Brand": "Unbranded",
+      "Dimensions": "27.86 × 10.64 × 18.75 cm"
+    }
+  },
+  {
+    "id": 141,
+    "title": "Basketball Rim",
+    "description": "The Basketball Rim is a sturdy hoop and net assembly mounted on a basketball backboard. It provides a target for shooting and scoring in the game of basketball.",
+    "category": "sports-accessories",
+    "price": 2950,
+    "tags": [
+      "sports equipment",
+      "basketball"
+    ],
+    "images": [
+      "/products/141-0.webp",
+      "/products/141-1.webp"
+    ],
+    "specs": {
+      "Brand": "Unbranded",
+      "Dimensions": "15.83 × 20.87 × 7.27 cm"
+    }
+  },
+  {
+    "id": 142,
+    "title": "Cricket Ball",
+    "description": "The Cricket Ball is a hard leather ball used in the sport of cricket. It is bowled and batted in the game, and its hardness and seam contribute to the dynamics of cricket play.",
+    "category": "sports-accessories",
+    "price": 950,
+    "tags": [
+      "sports equipment",
+      "cricket"
+    ],
+    "images": [
+      "/products/142-0.webp",
+      "/products/142-1.webp"
+    ],
+    "specs": {
+      "Brand": "Unbranded",
+      "Dimensions": "28.51 × 20.77 × 17.66 cm"
+    }
+  },
+  {
+    "id": 143,
+    "title": "Cricket Bat",
+    "description": "The Cricket Bat is an essential piece of cricket equipment used by batsmen to hit the cricket ball. It is made of wood and comes in various sizes and designs.",
+    "category": "sports-accessories",
+    "price": 2200,
+    "tags": [
+      "sports equipment",
+      "cricket"
+    ],
+    "images": [
+      "/products/143-0.webp",
+      "/products/143-1.webp"
+    ],
+    "specs": {
+      "Brand": "Unbranded",
+      "Dimensions": "27.44 × 23.65 × 16.62 cm"
+    }
+  },
+  {
+    "id": 93,
+    "title": "Brown Leather Belt Watch",
+    "description": "The Brown Leather Belt Watch is a stylish timepiece with a classic design. Featuring a genuine leather strap and a sleek dial, it adds a touch of sophistication to your look.",
+    "category": "mens-watches",
+    "price": 6650,
+    "tags": [
+      "watches",
+      "leather watches"
+    ],
+    "images": [
+      "/products/93-0.webp",
+      "/products/93-1.webp",
+      "/products/93-2.webp"
+    ],
+    "specs": {
+      "Brand": "Fashion Timepieces",
+      "Dimensions": "16.65 × 6.15 × 20.18 cm"
+    }
+  },
+  {
+    "id": 94,
+    "title": "Longines Master Collection",
+    "description": "The Longines Master Collection is an elegant and refined watch known for its precision and craftsmanship. With a timeless design, it's a symbol of luxury and sophistication.",
+    "category": "mens-watches",
+    "price": 111000,
+    "tags": [
+      "watches",
+      "luxury watches"
+    ],
+    "images": [
+      "/products/94-0.webp",
+      "/products/94-1.webp",
+      "/products/94-2.webp"
+    ],
+    "specs": {
+      "Brand": "Longines",
+      "Dimensions": "15.39 × 10.06 × 20.32 cm"
+    }
+  },
+  {
+    "id": 95,
+    "title": "Rolex Cellini Date Black Dial",
+    "description": "The Rolex Cellini Date with Black Dial is a classic and prestigious watch. With a black dial and date complication, it exudes sophistication and is a symbol of Rolex's heritage.",
+    "category": "mens-watches",
+    "price": 666000,
+    "tags": [
+      "watches",
+      "luxury watches"
+    ],
+    "images": [
+      "/products/95-0.webp",
+      "/products/95-1.webp",
+      "/products/95-2.webp"
+    ],
+    "specs": {
+      "Brand": "Rolex",
+      "Dimensions": "13.46 × 26.1 × 17.9 cm"
+    }
+  },
+  {
+    "id": 96,
+    "title": "Rolex Cellini Moonphase",
+    "description": "The Rolex Cellini Moonphase is a masterpiece of horology, featuring a moon phase complication and exquisite design. It reflects Rolex's commitment to precision and elegance.",
+    "category": "mens-watches",
+    "price": 962000,
+    "tags": [
+      "watches",
+      "luxury watches"
+    ],
+    "images": [
+      "/products/96-0.webp",
+      "/products/96-1.webp",
+      "/products/96-2.webp"
+    ],
+    "specs": {
+      "Brand": "Rolex",
+      "Dimensions": "26.06 × 25.19 × 13.17 cm"
+    }
+  },
+  {
+    "id": 97,
+    "title": "Rolex Datejust",
+    "description": "The Rolex Datejust is an iconic and versatile timepiece with a date window. Known for its timeless design and reliability, it's a symbol of Rolex's watchmaking excellence.",
+    "category": "mens-watches",
+    "price": 814000,
+    "tags": [
+      "watches",
+      "luxury watches"
+    ],
+    "images": [
+      "/products/97-0.webp",
+      "/products/97-1.webp",
+      "/products/97-2.webp"
+    ],
+    "specs": {
+      "Brand": "Rolex",
+      "Dimensions": "23.11 × 19.97 × 27.04 cm"
+    }
+  },
+  {
+    "id": 98,
+    "title": "Rolex Submariner Watch",
+    "description": "The Rolex Submariner is a legendary dive watch with a rich history. Known for its durability and water resistance, it's a symbol of adventure and exploration.",
+    "category": "mens-watches",
+    "price": 1036000,
+    "tags": [
+      "watches",
+      "luxury watches"
+    ],
+    "images": [
+      "/products/98-0.webp",
+      "/products/98-1.webp",
+      "/products/98-2.webp"
+    ],
+    "specs": {
+      "Brand": "Rolex",
+      "Dimensions": "17.69 × 12.48 × 8.75 cm"
+    }
+  },
+  {
+    "id": 99,
+    "title": "Amazon Echo Plus",
+    "description": "The Amazon Echo Plus is a smart speaker with built-in Alexa voice control. It features premium sound quality and serves as a hub for controlling smart home devices.",
+    "category": "mobile-accessories",
+    "price": 7400,
+    "tags": [
+      "electronics",
+      "smart speakers"
+    ],
+    "images": [
+      "/products/99-0.webp",
+      "/products/99-1.webp",
+      "/products/99-2.webp"
+    ],
+    "specs": {
+      "Brand": "Amazon",
+      "Dimensions": "12.68 × 15.24 × 27.46 cm"
+    }
+  },
+  {
+    "id": 100,
+    "title": "Apple Airpods",
+    "description": "The Apple Airpods offer a seamless wireless audio experience. With easy pairing, high-quality sound, and Siri integration, they are perfect for on-the-go listening.",
+    "category": "mobile-accessories",
+    "price": 9600,
+    "tags": [
+      "electronics",
+      "wireless earphones"
+    ],
+    "images": [
+      "/products/100-0.webp",
+      "/products/100-1.webp",
+      "/products/100-2.webp"
+    ],
+    "specs": {
+      "Brand": "Apple",
+      "Dimensions": "25.79 × 18.38 × 11.53 cm"
+    }
+  },
+  {
+    "id": 101,
+    "title": "Apple AirPods Max Silver",
+    "description": "The Apple AirPods Max in Silver are premium over-ear headphones with high-fidelity audio, adaptive EQ, and active noise cancellation. Experience immersive sound in style.",
+    "category": "mobile-accessories",
+    "price": 40700,
+    "tags": [
+      "electronics",
+      "over-ear headphones"
+    ],
+    "images": [
+      "/products/101-0.webp",
+      "/products/101-1.webp"
+    ],
+    "specs": {
+      "Brand": "Apple",
+      "Dimensions": "24.88 × 14.9 × 27.54 cm"
+    }
+  },
+  {
+    "id": 102,
+    "title": "Apple Airpower Wireless Charger",
+    "description": "The Apple AirPower Wireless Charger provides a convenient way to charge your compatible Apple devices wirelessly. Simply place your devices on the charging mat for effortless charging.",
+    "category": "mobile-accessories",
+    "price": 5900,
+    "tags": [
+      "electronics",
+      "wireless chargers"
+    ],
+    "images": [
+      "/products/102-0.webp",
+      "/products/102-1.webp"
+    ],
+    "specs": {
+      "Brand": "Apple",
+      "Dimensions": "25.25 × 25.44 × 10.98 cm"
+    }
+  },
+  {
+    "id": 103,
+    "title": "Apple HomePod Mini Cosmic Grey",
+    "description": "The Apple HomePod Mini in Cosmic Grey is a compact smart speaker that delivers impressive audio and integrates seamlessly with the Apple ecosystem for a smart home experience.",
+    "category": "mobile-accessories",
+    "price": 7400,
+    "tags": [
+      "electronics",
+      "smart speakers"
+    ],
+    "images": [
+      "/products/103-0.webp",
+      "/products/103-1.webp"
+    ],
+    "specs": {
+      "Brand": "Apple",
+      "Dimensions": "16.02 × 29.2 × 19.81 cm"
+    }
+  },
+  {
+    "id": 104,
+    "title": "Apple iPhone Charger",
+    "description": "The Apple iPhone Charger is a high-quality charger designed for fast and efficient charging of your iPhone. Ensure your device stays powered up and ready to go.",
+    "category": "mobile-accessories",
+    "price": 1500,
+    "tags": [
+      "electronics",
+      "chargers"
+    ],
+    "images": [
+      "/products/104-0.webp",
+      "/products/104-1.webp",
+      "/products/104-2.webp"
+    ],
+    "specs": {
+      "Brand": "Apple",
+      "Dimensions": "13.63 × 26.25 × 5.95 cm"
+    }
+  }
+]
