@@ -33,14 +33,31 @@ The first embedding pass runs in the background on startup. To finish or refresh
 
     docker compose exec api python -m app.ai
 
-To use local AI, set AI_PROVIDER=ollama and AI_TIMEOUT_SECONDS=75 in .env, then run:
+### Run with local Ollama
 
-    docker compose --profile ollama up --build -d
-    docker compose exec ollama ollama pull qwen2.5:3b
-    docker compose exec ollama ollama pull nomic-embed-text
+Run this from the project folder with Docker Desktop running:
+
+    docker compose -f compose.yaml -f compose.ollama.yaml --profile ollama up --build -d
+
+Compose starts Ollama, downloads any missing models, then starts the marketplace in local mode. Qwen2.5 1.5B runs both structured generation features, and Nomic Embed Text generates the catalogue and search embeddings. Ollama is reachable only from the Compose network. Both model files are kept in the named Docker volume. Set OLLAMA_CHAT_MODEL or OLLAMA_EMBED_MODEL in .env to change them, and OLLAMA_TIMEOUT_SECONDS to change the local request deadline.
+
+After the images and models have been cached, start offline with PowerShell:
+
+    $env:OLLAMA_ALLOW_DOWNLOADS = '0'
+    docker compose -f compose.yaml -f compose.ollama.yaml --profile ollama up --no-build --pull never -d
+    Remove-Item Env:OLLAMA_ALLOW_DOWNLOADS
+
+Offline startup uses cached images and models and fails with a missing-model message if the cache is incomplete. Catalogue images are bundled, payments are simulated, and Ollama cloud features are disabled. To rerun indexing after a model change:
+
     docker compose exec api python -m app.ai
 
-Ollama model downloads need internet on first use. Change the model settings and pull commands together if your machine needs smaller models. Provider, endpoint, and embedding model changes use a distinct embedding namespace. Set AI_PROVIDER=none for core-only mode. The hosted and Ollama adapters share the same contract and Pydantic validation, including one JSON repair attempt within the request timeout.
+Ollama uses JSON Schema decoding for search and JSON mode for drafts, which have dynamic specification keys. The backend validates both outputs with Pydantic, restricts category slugs to the catalogue, and allows one repair attempt inside the same request deadline. Explicit INR bounds such as “under 50k” are checked against the query so a small model cannot invert a clear price limit. Provider, endpoint, and embedding model changes use a distinct embedding namespace. Use the base Compose file alone to switch to hosted AI, or set AI_PROVIDER=none for core-only mode.
+
+To compare local and hosted AI, wait for indexing and run the same smoke check once in each mode. It times two calls per feature, checks that search preserves the category and price constraints, and checks that the draft keeps the key product facts. Review the draft text for invented claims. Treat this as a small demo comparison, with the first run potentially including model load time.
+
+    docker compose exec api python -m app.ai_smoke
+
+On this machine, Ollama indexed all 34 seed products. Two searches each found three furniture listings within the ₹50,000 cap in 7.83–8.26 seconds. Two drafts preserved the oak material, 45 × 45 cm dimensions, rounded edges, and light scratches in 10.86–10.99 seconds. These timings reflect a repeated demo sample. Hosted measurements are pending local OpenAI configuration.
 
 ## Architecture and rules
 

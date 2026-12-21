@@ -6,7 +6,7 @@ from fastapi import HTTPException
 
 from app import ai
 from app.db import one
-from app.schemas import DraftInput, SearchInput
+from app.schemas import DraftInput, SearchFilters, SearchInput
 
 
 class TestProvider(ai.AIProvider):
@@ -100,3 +100,13 @@ def test_provider_selection_and_model_isolation(monkeypatch):
     assert isinstance(openai, ai.OpenAICompatible)
     assert isinstance(ollama, ai.Ollama)
     assert openai.model_key != ollama.model_key
+
+
+@pytest.mark.parametrize(("query", "minimum", "maximum"), [
+    ("Furniture under 50k rupees", None, 50_000),
+    ("over ₹2,500 and up to 1 lakh", 2_500, 100_000),
+    ("solid oak furniture", 50_000, None),
+])
+def test_explicit_price_direction_overrides_model_mistakes(query, minimum, maximum):
+    filters = ai.apply_explicit_price_bounds(SearchFilters(min_price=50_000), query)
+    assert (filters.min_price, filters.max_price) == (minimum, maximum)
