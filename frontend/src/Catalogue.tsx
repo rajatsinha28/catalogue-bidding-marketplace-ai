@@ -36,8 +36,7 @@ export function Catalogue({ categories, hero = true }: { categories: Category[];
   return <>
     {hero && <section className="hero">
       <div className="hero-copy">
-        <p className="eyebrow">THE MARKETPLACE</p>
-        <h1>Find your next<br />great find.</h1>
+        <h1>Shop &amp; bid.</h1>
         <p>Shop fixed-price finds or place a bid in a live auction.</p>
         <a className="button hero-button" href="#catalogue">Explore the catalogue</a>
       </div>

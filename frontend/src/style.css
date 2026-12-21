@@ -42,13 +42,12 @@ main > section > h1 { margin-bottom: 1.35rem; }
 .account { margin-left: auto; display: flex; gap: .65rem; align-items: center; }
 .account-name { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 .hero { display: grid; grid-template-columns: 1fr 1fr; background: #1f3b30; color: #fffdf4; min-height: 355px; border-radius: 20px; overflow: hidden; }
-.hero-copy { position: relative; z-index: 1; padding: clamp(2rem, 5.2vw, 4.35rem); }
-.hero h1 { font-size: clamp(3rem, 6.45vw, 6rem); letter-spacing: -.075em; }
-.hero-copy > p:not(.eyebrow) { margin: 1rem 0 1.6rem; color: #e7ede2; }
-.eyebrow { font-size: .84rem; font-weight: 700; letter-spacing: .16em; color: #dddfab; margin-bottom: .8rem; }
+.hero-copy { position: relative; z-index: 1; padding: clamp(2rem, 4.8vw, 3.55rem); }
+.hero h1 { font-size: clamp(2.85rem, 5.8vw, 5rem); letter-spacing: -.075em; }
+.hero-copy > p { margin: 1rem 0 1.6rem; color: #e7ede2; }
 .hero-image { position: relative; display: grid; place-items: center; isolation: isolate; }
-.hero-disc { position: absolute; width: min(430px, 92%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #dbe0a8, #8f9d62); z-index: -1; }
-.hero-image img { width: 108%; max-width: 680px; max-height: 455px; object-fit: contain; position: relative; left: -4%; filter: drop-shadow(0 24px 22px #14282099); }
+.hero-disc { position: absolute; width: min(350px, 92%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #dbe0a8, #8f9d62); z-index: -1; }
+.hero-image img { width: 108%; max-width: 630px; max-height: 386px; object-fit: contain; position: relative; left: -4%; filter: drop-shadow(0 24px 22px #14282099); }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
   min-height: 43px; border: 1px solid transparent; border-radius: 9px;
@@ -159,9 +158,9 @@ footer .shell { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; align-items: 
   .nav nav a { font-size: .9rem; }
   .hero { grid-template-columns: 1fr; min-height: 0; }
   .hero-copy { padding: 1.6rem; }
-  .hero-image { height: 170px; overflow: hidden; }
-  .hero-image img { max-width: 340px; height: 210px; top: -18px; left: 0; }
-  .hero-disc { width: 260px; top: -10px; }
+  .hero-image { height: 145px; overflow: hidden; }
+  .hero-image img { max-width: 340px; height: 192px; top: -20px; left: 0; }
+  .hero-disc { width: 240px; top: -8px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
   .card-content { padding: .65rem; }
   .card-visual .photo { padding: .4rem; }
