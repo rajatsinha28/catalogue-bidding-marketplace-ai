@@ -28,15 +28,15 @@ describe('catalogue', () => {
     ));
   });
 
-  it('shows the honest fallback notice when AI is unavailable', async () => {
+  it('shows the fallback notice and preserved filters when AI is unavailable', async () => {
     vi.stubGlobal('fetch', vi.fn(async (url: string) => json({
-      items: [], total: 0, fallback: url.endsWith('/ai/search'), filters: {},
+      items: [], total: 0, fallback: url.endsWith('/ai/search'), filters: { brand: 'Apple', max_price: '20000' },
     })));
     render(<MemoryRouter><Catalogue categories={categories} /></MemoryRouter>);
     fireEvent.click(screen.getByRole('button', { name: 'AI search' }));
     fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'oak' } });
     fireEvent.click(screen.getByRole('button', { name: /^Search$/ }));
-    expect(await screen.findByText(/Showing keyword matches/)).toBeTruthy();
+    expect(await screen.findByText(/Showing keyword matches.*Apple.*Up to.*20,000/)).toBeTruthy();
   });
 });
 

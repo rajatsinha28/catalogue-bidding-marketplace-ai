@@ -12,7 +12,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import ValidationError
 
 from .auth import admin
-from .catalogue import find_products, vector_literal
+from .catalogue import PRODUCT_BRAND, find_products, vector_literal
 from .db import one, pool, rows
 from .schemas import DraftInput, ListingDraft, SearchFilters, SearchInput
 
@@ -133,7 +133,7 @@ def checked_vectors(vectors, expected):
     return vectors
 
 
-async def structured(provider, schema, instruction, payload, categories):
+async def structured(provider, schema, instruction, payload, categories, overrides=None):
     for attempt in range(2):
         try:
             # Give the grammar only legal category slugs and keep the original
@@ -142,9 +142,17 @@ async def structured(provider, schema, instruction, payload, categories):
             category = {"type": "string", "enum": sorted(categories)}
             if schema is SearchFilters:
                 category = {"anyOf": [category, {"type": "null"}]}
+                # Brand is resolved from the catalogue, never inferred by the model.
+                del wire_schema["properties"]["brand"]
             wire_schema["properties"]["category"] = category
             result = await provider.generate_structured(instruction, payload, wire_schema)
-            parsed = schema.model_validate_json(result)
+            if overrides:
+                values = json.loads(result, parse_float=Decimal)
+                if not isinstance(values, dict):
+                    raise ValueError("Expected a JSON object")
+                parsed = schema.model_validate({**values, **overrides})
+            else:
+                parsed = schema.model_validate_json(result)
             if parsed.category and parsed.category not in categories:
                 raise ValueError("Unknown category")
             return parsed
@@ -208,13 +216,12 @@ AI_ERRORS = (TimeoutError, httpx.HTTPError, ValueError, KeyError, IndexError, Ty
 
 PRICE_PHRASE = re.compile(
     r"\b(?P<bound>under|below|up to|over|above|at least)\s+(?:₹\s*|inr\s+|rs\.?\s+)?"
-    r"(?P<amount>[0-9][0-9,]{0,11}(?:\.[0-9]{1,2})?)\s*(?P<unit>k|lakh|lakhs)?"
-    r"(?![\w.,])", re.IGNORECASE,
+    r"(?P<amount>[0-9][0-9,]{0,11}(?:\.[0-9]{1,2})?)"
+    r"(?:\s*(?P<unit>k|lakhs?))?(?![\w.,])(?:\s+(?:inr|rupees?)\b)?", re.IGNORECASE,
 )
 
 
-def apply_explicit_price_bounds(filters, query):
-    # Preserve explicit, unambiguous price direction independently of the model.
+def explicit_price_bounds(query):
     bounds = {}
     for match in PRICE_PHRASE.finditer(query):
         amount = Decimal(match["amount"].replace(",", ""))
@@ -224,22 +231,54 @@ def apply_explicit_price_bounds(filters, query):
             continue
         field = "max_price" if match["bound"].lower() in {"under", "below", "up to"} else "min_price"
         if field in bounds:
-            return filters
+            return {}
         bounds[field] = amount
     if not bounds or ("min_price" in bounds and "max_price" in bounds
                       and bounds["min_price"] > bounds["max_price"]):
-        return filters
-    return filters.model_copy(update={"min_price": None, "max_price": None, **bounds})
+        return {}
+    return {"min_price": None, "max_price": None, **bounds}
+
+
+async def search_constraints(query, categories):
+    constraints = explicit_price_bounds(query)
+    keywords = query
+    if constraints:
+        keywords = " ".join(PRICE_PHRASE.sub(" ", query).split()).strip(" ,")
+        keywords = re.sub(r"^and\b\s*|\s+\band$", "", keywords, flags=re.IGNORECASE)
+        generic = re.fullmatch(r"(.+?)\s+(products?|items?|auctions?)", keywords, re.IGNORECASE)
+        subject = generic[1] if generic else keywords
+        auctions = generic and generic[2].lower().startswith("auction")
+        for category in categories:
+            if subject.casefold() in (category["name"].casefold(), category["slug"].casefold()):
+                constraints.update(category=category["slug"], keywords="")
+                if auctions:
+                    constraints["listing_types"] = ["auction", "auction_buy_now"]
+                break
+        else:
+            if generic and not auctions and len(subject) <= 120:
+                async with pool.connection() as conn:
+                    brand = await one(conn, f"""
+                        SELECT {PRODUCT_BRAND} AS name FROM products
+                        WHERE lower({PRODUCT_BRAND}) = lower(%s) LIMIT 1
+                    """, (subject,))
+                if brand:
+                    constraints.update(brand=brand["name"], category=None, keywords="")
+    constraints.setdefault("brand", None)
+    if not re.search(r"\b(?:auctions?|bids?|bidding|buy[ -]now|fixed[ -]price)\b", query, re.IGNORECASE):
+        constraints["listing_types"] = []
+    fallback_filters = SearchFilters.model_validate({"keywords": keywords[:200], **constraints})
+    return constraints, fallback_filters
 
 
 @router.post("/ai/search")
 async def ai_search(body: SearchInput):
     provider = get_provider()
-    filters = SearchFilters(keywords=body.query[:200])
+    categories = await category_options()
+    constraints, fallback_filters = await search_constraints(body.query, categories)
+    filters = fallback_filters
     vector = None
     fallback_reason = "provider_unavailable"
     if provider:
-        categories = await category_options()
         try:
             async with asyncio.timeout(timeout_seconds()):
                 parsed = await structured(
@@ -252,13 +291,10 @@ async def ai_search(body: SearchInput):
                     "Use an empty keyword string if the query only names a category and price.",
                     {"query": body.query, "allowed_categories": categories},
                     {option["slug"] for option in categories},
+                    overrides=constraints,
                 )
                 vector = checked_vectors(await provider.embed([parsed.keywords or body.query]), 1)[0]
-            filters = apply_explicit_price_bounds(parsed, body.query)
-            if filters.listing_types and not re.search(
-                r"\b(?:auctions?|bids?|bidding|buy[ -]now|fixed[ -]price)\b", body.query, re.IGNORECASE,
-            ):
-                filters = filters.model_copy(update={"listing_types": []})
+            filters = parsed
             fallback_reason = None
         except AI_ERRORS as exc:
             log.info("AI search fallback (%s)", type(exc).__name__)
@@ -268,7 +304,7 @@ async def ai_search(body: SearchInput):
                 SELECT 1 FROM product_embeddings WHERE model_key=%s AND vector_dims(embedding)=%s LIMIT 1
             """, (provider.model_key, len(vector)))
             if not coverage:
-                filters = SearchFilters(keywords=body.query[:200])
+                filters = fallback_filters
                 fallback_reason = "index_unavailable"
                 vector = None
         result = await find_products(conn, filters, limit=36, vector=vector,

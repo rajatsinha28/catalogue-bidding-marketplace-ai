@@ -94,6 +94,7 @@ class SearchInput(Input):
 class SearchFilters(Input):
     keywords: str = Field(default="", max_length=200)
     category: Text | None = None
+    brand: Text | None = None
     min_price: Money | None = None
     max_price: Money | None = None
     listing_types: list[ListingType] = Field(default_factory=list, max_length=3)

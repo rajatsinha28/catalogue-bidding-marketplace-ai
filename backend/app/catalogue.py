@@ -19,6 +19,7 @@ COLUMNS = """
     starting_price, reserve_price, minimum_increment, starts_at, ends_at, stock
 """.replace("\n", "").replace(" ", "").split(",")
 TERMS = COLUMNS[6:]
+PRODUCT_BRAND = "trim(coalesce(specs->>'Brand', specs->>'brand'))"
 
 
 async def product(conn, product_id, seller=False):
@@ -64,6 +65,9 @@ async def find_products(conn, filters, page=1, limit=12, vector=None, model_key=
     if filters.category:
         filters_sql.append("category = %s")
         params.append(filters.category)
+    if filters.brand:
+        filters_sql.append(f"lower({PRODUCT_BRAND}) = lower(%s)")
+        params.append(filters.brand)
     if filters.listing_types:
         filters_sql.append("listing_type = ANY(%s)")
         params.append(filters.listing_types)

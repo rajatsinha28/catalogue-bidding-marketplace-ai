@@ -5,7 +5,7 @@ import { Notice, ProductCard } from './ui';
 
 type AiResults = Page & {
   fallback: boolean; fallback_reason: string | null;
-  filters: { keywords: string; category: string | null; max_price: string | null; min_price: string | null };
+  filters: { keywords: string; category: string | null; brand: string | null; max_price: string | null; min_price: string | null };
 };
 
 export function Catalogue({ categories, hero = true }: { categories: Category[]; hero?: boolean }) {
@@ -62,11 +62,16 @@ export function Catalogue({ categories, hero = true }: { categories: Category[];
       </form>
       <Notice error>{operation.error || list.error}</Notice>
       {ai && <div className="ai-result">
-        <Notice>{ai.fallback
-          ? 'AI search is temporarily unavailable. Showing keyword matches.'
-          : ['AI matches', ai.filters.keywords, categories.find(category => category.slug === ai.filters.category)?.name,
-            ai.filters.min_price && 'From ' + money(ai.filters.min_price),
-            ai.filters.max_price && 'Up to ' + money(ai.filters.max_price)].filter(Boolean).join(' · ')}</Notice>
+        <Notice>{[
+          ai.fallback
+            ? 'AI search is temporarily unavailable. Showing keyword matches.'
+            : 'AI matches',
+          !ai.fallback && ai.filters.keywords,
+          categories.find(category => category.slug === ai.filters.category)?.name,
+          ai.filters.brand,
+          ai.filters.min_price && 'From ' + money(ai.filters.min_price),
+          ai.filters.max_price && 'Up to ' + money(ai.filters.max_price),
+        ].filter(Boolean).join(' · ')}</Notice>
         <button className="button button-soft" onClick={() => setAi(undefined)}>Back to catalogue</button>
       </div>}
       {!ai && <div className="filters">
