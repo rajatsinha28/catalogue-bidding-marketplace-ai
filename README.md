@@ -30,7 +30,7 @@ Sort by **Ending soon** to find them. Ordinary restarts keep existing data and c
 
 ## Enable the two AI features
 
-Copy .env.example to .env and fill OPENAI_API_KEY with your API key. Set OPENAI_BASE_URL, OPENAI_CHAT_MODEL, and OPENAI_EMBED_MODEL if you use another OpenAI-compatible endpoint. Run **docker compose up -d api** to pick up the configuration. The defaults are **gpt-4o-mini** and **text-embedding-3-small**. The configured provider receives the search text, seller notes, and product text used for embedding.
+Copy `.env.example` to `.env` and set `OPENAI_API_KEY`. The template uses `gpt-6-luna` for chat and `text-embedding-3-small` for embeddings. If your API key or endpoint does not expose `gpt-6-luna`, set `OPENAI_CHAT_MODEL` to a model you can access, such as `gpt-4o-mini`. Set `OPENAI_BASE_URL` and `OPENAI_EMBED_MODEL` as needed for your endpoint. Run **docker compose up -d api** to apply the settings. The configured provider receives the search text, seller notes, and product text used for embedding.
 
 - **Natural-language search** extracts filters as validated JSON, then combines PostgreSQL text ranking and pgvector cosine similarity over real products. Try **wooden furniture under 50000**, with the AI search toggle enabled. The results show the extracted constraints. Failure or an unavailable index falls back to keyword search and shows a status message.
 - **Listing assistant** accepts a few seller notes. It fills the title, description, category, tags, and specifications in the normal edit form. The seller can revise the draft before saving. If the provider fails, the form and notes stay available.
@@ -88,5 +88,3 @@ Backend tests create disposable schemas in PostgreSQL. Browser tests create user
 ## Trade-offs and next steps
 
 The seed catalogue is small enough for exact vector scoring. At larger scale, add model-scoped approximate nearest-neighbour indexes, relevance evaluation, and job-based reindexing. With another week, add a durable event outbox, multi-worker fanout, production session controls and rate limits, product uploads, and AI quality benchmarks across providers. A production deployment would need TLS, individually provisioned database credentials, a persistent session secret, and accounts provisioned outside the demo seed.
-
-See [DEMO.md](DEMO.md) for the recording script.
