@@ -2,6 +2,12 @@
 
 A local marketplace for fixed-price listings, timed auctions, and auctions with Buy Now. Buyers can search, bid in real time, check out with a simulated payment, and pay for auction wins. Sellers can manage listings and turn product notes into editable drafts.
 
+## Video walkthrough
+
+Follow the buyer and seller workflows through catalogue browsing, live bidding from two buyer accounts, auction closing, and simulated checkout. The demo also shows natural-language search and the seller’s listing assistant.
+
+[Watch the Lot & Loom walkthrough on Google Drive](https://drive.google.com/file/d/1MUJlYJEqY4VxGOsU-OTQgdjdmNDiKpdx/view?usp=sharing)
+
 ## Run locally
 
 With Docker Desktop or Docker Engine and the Compose plugin running, run this command from the project folder.
